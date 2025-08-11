@@ -1,0 +1,178 @@
+{
+  "namespace": "hud",
+
+  "hud_actionbar_text": {
+    "type": "image",
+    "size": ["100%c + 12px", "100%c + 5px"],
+    "offset": [0, "50%-68px"],
+    "texture": "textures/ui/hud_tip_text_background",
+    "alpha": "@hud.anim_actionbar_text_background_alpha_out",
+    "controls": [
+      {
+        "actionbar_message": {
+          "type": "label",
+          "anchor_from": "center",
+          "anchor_to": "center",
+          "color": "$tool_tip_text",
+          "layer": 31,
+          "text": "$actionbar_text",
+          "localize": false,
+          "alpha": "@hud.anim_actionbar_text_alpha_out"
+        }
+      }
+    ],
+    "$actionbar_text_value": "$actionbar_text",
+    "visible": "(($actionbar_text_value - 'THIEF::') = $actionbar_text_value)"
+  },
+
+  "custom_hud_actionbar": {
+    "type": "panel",
+    "size": ["30%", "12%"],
+    "offset": [0, "55%-68px"],
+    "$actionbar_text_value": "$actionbar_text",
+    "visible": "(not (($actionbar_text_value - 'THIEF::') = $actionbar_text_value))",
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "size": ["100%", "100%"],
+          "$fit_to_width": false,
+          "keep_ratio": true,
+          "fill": false,
+          "texture": "textures/steal_ui/background",
+          "controls": [
+            {
+              "custom_hud_actionbar_text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-30%"],
+                "font_size": "normal",
+                "layer": 2,
+                "color": "$tool_tip_text",
+                "text": "('§z' + ($actionbar_text_value - 'THIEF::'))",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "visible": "((($actionbar_text_value - 'SIT') = $actionbar_text_value) and (($actionbar_text_value - 'STAND') = $actionbar_text_value) and (($actionbar_text_value - 'JUMP') = $actionbar_text_value) and (($actionbar_text_value - 'SUCCESS') = $actionbar_text_value) and (($actionbar_text_value - 'FAIL') = $actionbar_text_value))"
+              }
+            },
+            {
+              "sit_text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-30%"],
+                "font_size": "normal",
+                "layer": 2,
+                "color": "$tool_tip_text",
+                "text": "§gย่อลง",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "visible": "(not (($actionbar_text_value - 'SIT') = $actionbar_text_value))"
+              }
+            },
+            {
+              "stand_text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-30%"],
+                "font_size": "normal",
+                "layer": 2,
+                "color": "$tool_tip_text",
+                "text": "§gยืนขึ้น",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "visible": "(not (($actionbar_text_value - 'STAND') = $actionbar_text_value))"
+              }
+            },
+            {
+              "jump_text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-30%"],
+                "font_size": "normal",
+                "layer": 2,
+                "color": "$tool_tip_text",
+                "text": "§gกระโดดขึ้น",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "visible": "(not (($actionbar_text_value - 'JUMP') = $actionbar_text_value))"
+              }
+            },
+            {
+              "success_text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-30%"],
+                "font_size": "normal",
+                "layer": 2,
+                "color": "$tool_tip_text",
+                "text": "§dขโมยสำเร็จ",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "visible": "(not (($actionbar_text_value - 'SUCCESS') = $actionbar_text_value))"
+              }
+            },
+            {
+              "fail_text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "offset": [0, "-30%"],
+                "font_size": "normal",
+                "layer": 2,
+                "color": "$tool_tip_text",
+                "text": "§dล้มเหลว",
+                "localize": false,
+                "alpha": "@hud.anim_actionbar_text_alpha_out",
+                "visible": "(not (($actionbar_text_value - 'FAIL') = $actionbar_text_value))"
+              }
+            },
+            {
+                "bar": {
+                    "type": "image",
+                    "size": ["100%", "100%"],
+                    "layer": 1,
+                    "$max": 30.0,
+                    "clip_direction": "left",
+                    "clip_pixelperfect": false,
+                    "$fit_to_width": false,
+                    "keep_ratio": true,
+                    "fill": false,
+                    "texture": "textures/steal_ui/bar",
+                    "$number": "(((((($actionbar_text_value - 'THIEF::') - 'SIT') - 'STAND') - 'JUMP') - 30) * -1)",
+                    "clip_ratio": "(($max - $number) / $max)"
+      }
+            }
+    ]
+            }
+      }
+      ]
+  },
+  "custom_hud_actionbar_area": {
+    "type": "panel",
+    "factory": {
+      "name": "hud_actionbar_text_factory",
+      "control_ids": {
+        "hud_actionbar_text": "custom_hud_actionbar@hud.custom_hud_actionbar"
+      }
+    }
+  },
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [
+          {
+            "custom_hud_actionbar_area@hud.custom_hud_actionbar_area": {}
+          }
+        ]
+      }
+    ]
+  }
+}

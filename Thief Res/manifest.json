@@ -1,0 +1,21 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Thief",
+    "description": "\u0e02\u0e2d\u0e1a\u0e04\u0e38\u0e13\u0e17\u0e35\u0e48\u0e2d\u0e38\u0e14\u0e2b\u0e19\u0e38\u0e19\u0e2a\u0e34\u0e19\u0e04\u0e49\u0e32\u0e08\u0e32\u0e01\u0e23\u0e49\u0e32\u0e19 Star Store",
+    "uuid": "ae526bd8-752b-4949-80d4-154af2153402",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 20, 50]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "70281eb5-5d55-42f9-aad0-58f03db2090a",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    { "uuid": "e2ab42f3-c66e-4167-8762-98bbbdac59c3", "version": [1, 0, 0] }
+  ],
+  "metadata": { "authors": ["Star Store", "Admin P"] }
+}
